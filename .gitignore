@@ -1,0 +1,4 @@
+demo_vault.db*
+demo_vault.key
+__pycache__/
+*.pyc

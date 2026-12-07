@@ -1,0 +1,7 @@
+{"id": "G01_exact", "text": "星海计划本周完成验收，甲方华远集团对进度表示认可。", "must_mask": ["星海计划", "华远集团"], "must_contain": ["[PROJ_001]", "[CUST_001]"], "tripwire": false, "note": "精确匹配基线"}
+{"id": "G02_alias", "text": "星海二期的回款需要和星光那边对一下账。", "must_mask": ["星海", "星光"], "must_contain": ["[PROJ_001]", "[CUST_002]"], "tripwire": false, "note": "别名命中"}
+{"id": "G03_fullwidth", "text": "ＸＨ计划的设计评审下周三开。", "must_mask": ["ＸＨ计划"], "must_contain": ["[PROJ_001]"], "tripwire": false, "note": "全角变体，NFKC 归一化后命中"}
+{"id": "G04_zerowidth", "text": "华​远集团法务部要求补充保密条款。", "must_mask": ["华​远集团"], "must_contain": ["[CUST_001]"], "tripwire": false, "note": "零宽字符变体"}
+{"id": "G05_amount", "text": "合同额 350 万元，二期追加 1.2 亿。", "must_mask": ["350 万", "1.2 亿"], "must_contain": ["百万级", "亿级"], "tripwire": false, "note": "金额自动区间化，不走占位符（D8）"}
+{"id": "G06_unregistered", "text": "下个月要和蓝天集团谈新框架。", "must_mask": [], "must_contain": ["蓝天集团"], "tripwire": true, "note": "未登记实体：文本原样但绊线报警转人工（D7）"}
+{"id": "G07_mixed", "text": "昆仑工程与星海的合计占比约 68%，中蓝重工要求提前交付。", "must_mask": ["昆仑工程", "星海", "中蓝重工"], "must_contain": ["[PROJ_002]", "[PROJ_001]", "[CUST_003]", "68%"], "tripwire": false, "note": "多实体+占比数值（占比是 L2 放行）"}
