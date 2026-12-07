@@ -60,7 +60,9 @@ def normalize_map(text: str):
 
 class Vault:
     def __init__(self, db_path: str, key_path: str):
-        self.db = sqlite3.connect(db_path)
+        # check_same_thread=False：FastAPI 线程池/多智能体并发调用需要；WAL + 短事务下安全，
+        # 正式版写路径加锁（demo 量级下省略）
+        self.db = sqlite3.connect(db_path, check_same_thread=False)
         self.db.execute("PRAGMA journal_mode=WAL")
         self.db.executescript(SCHEMA)
         self.key = self._load_key(key_path)
