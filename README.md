@@ -7,6 +7,8 @@
 | 文章 | 主题 | 更新日期 |
 |---|---|---|
 | [01-data-egress-two-stage](01-data-egress-two-stage/) | 不让私有数据离开本地，也能用上大模型：一套数据出域安全管道的最小实现 | 2026-12-07 |
+| [02-masking-without-blindness](02-masking-without-blindness/) | 蒙版不失明：实体画像卡补偿 + 本地事实库抓 AI 幻觉 | 2026-12-07 |
+| [03-deployment-topology](03-deployment-topology/) | 同一套核心，单机与团队服务器两种部署：可插拔架构与唯一通道 | 2026-12-07 |
 
 ## 说明
 

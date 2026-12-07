@@ -1,0 +1,29 @@
+# 合理事实库（仿真数据）——画像生成与还原校验同源，一库两用
+# 键一律用占位符，不含真值；本文件本身属受控资产（L1-L3 信息）。
+
+profiles: # 画像卡模板（补偿层用）
+  "[PROJ_001]":
+    template: "{owner}的重点项目；金额{scale}；{stage}；本组合中规模最大"
+    vars: {owner: "某大型集团", scale: "百万级", stage: "验收阶段"}
+  "[PROJ_002]":
+    template: "常规建设项目；金额{scale}；{stage}"
+    vars: {scale: "十万级", stage: "施工阶段"}
+  "[CUST_001]":
+    template: "大型集团客户；合作五年以上；信用良好"
+    vars: {}
+  "[CUST_002]":
+    template: "民营企业客户；首次合作"
+    vars: {}
+
+relations: # 关系图谱（L3 级：序关系/归属，补偿与校验共用）
+  - {subject: "[PROJ_001]", predicate: "属于", object: "[CUST_001]"}
+  - {subject: "[PROJ_001]", predicate: "金额大于", object: "[PROJ_002]"}
+  - {subject: "[PROJ_002]", predicate: "属于", object: "[CUST_002]"}
+
+constraints: # 校验规则（还原后对账用）
+  amount_ranges: # 就近金额允许区间（万元）
+    "[PROJ_001]": [100, 500]
+    "[PROJ_002]": [10, 50]
+  pairings: # 允许的 客户→项目 配对
+    "[CUST_001]": ["[PROJ_001]"]
+    "[CUST_002]": ["[PROJ_002]"]
