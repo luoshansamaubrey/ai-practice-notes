@@ -89,4 +89,4 @@ class NamespaceMapper:
 
 ---
 
-*示例数据均为仿真数据。配套代码见 GitHub 仓库（链接在评论区置顶）。*
+*示例数据均为仿真数据。配套代码全开源：<https://github.com/luoshansamaubrey/ai-practice-notes> （本篇对应 `03-deployment-topology` 目录，8 条断言全绿）。系列前两篇见 `01`、`02` 目录。*

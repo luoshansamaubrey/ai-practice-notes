@@ -108,4 +108,4 @@ def _check_amounts(self, text, ph, rng):
 
 ---
 
-*示例数据均为仿真数据。配套代码见 GitHub 仓库（链接在评论区置顶）。*
+*示例数据均为仿真数据。配套代码全开源：<https://github.com/luoshansamaubrey/ai-practice-notes> （本篇对应 `02-masking-without-blindness` 目录，11 条断言全绿）。上一篇管道主干见 `01-data-egress-two-stage` 目录。*
